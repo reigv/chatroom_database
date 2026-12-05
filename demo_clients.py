@@ -1,0 +1,44 @@
+import socket
+# let import threading for the side by side iinput and recv
+from threading import Thread
+
+HOST = '127.0.0.1'
+PORT = 5000
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client.connect((HOST,PORT))   #call server
+print('Client connected')
+
+# simple 1st message --> send name
+client_name = input('Enter your name: ')
+client.sendall(client_name.encode())
+
+# new func for multi threading
+def receive_message():
+    while True:
+        try:
+            data = client.recv(1024)
+        except OSError as e:
+            break
+        # server close detect
+        if data == b'':
+            print('\nServer closed!!')
+            break
+
+        print(f'\n{data.decode()}\n{client_name}: ', end='')
+
+receive_thread = Thread(target= receive_message, daemon= True)
+receive_thread.start()
+
+
+while True:
+    msg = input(f'{client_name}: ')
+    if msg == 'exit':
+        client.send(msg.encode())
+        break
+
+    client.send(msg.encode())
+
+print('start disconnecting')
+client.close()
+print('disconnected!!')
