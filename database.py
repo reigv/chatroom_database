@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import datetime
 
 DB_NAME = 'chat.db'
 
@@ -80,3 +81,16 @@ def login(username, password):
 #     print(login('son', '1234'))
 #     print(login('son', 'abcd'))
 #     print(login('nobody', '1234'))
+
+# >>> ===NEW FEATURES=== <<<
+def save_messages(sender, content):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    sent_at = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    cursor.execute('INSERT INTO messages (sender, content, sent_at) VALUES (?,?,?)', (sender, content, sent_at))
+
+    conn.commit()
+    conn.close()
+
+

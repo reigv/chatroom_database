@@ -1,0 +1,2 @@
+1. 2 clients loging in to the same account -- maybe an active flag
+2. input has "|"

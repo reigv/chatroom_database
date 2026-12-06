@@ -15,13 +15,20 @@ print('Client connected')
 # ======================================================================
 while True:
     choice = input('1 = login or 2 = create account: ')
+    if choice == '1': print('\n===Login===\n')
+    elif choice == '2': print('\n===Sign Up===\n')
     username = input('Username: ')
     password = input('Password: ')
+
+    # catch empty
+    if choice not in ['1','2']  or username == '' or password == '':
+        print('forget something ^^^')
+        continue
 
     client.sendall(f'{choice}|{username}|{password}'.encode())
     reply = client.recv(1024).decode()
     if reply == 'OK':
-        print(f'Welcome {username}')
+        print(f'\n===Welcome {username}===')
         break
 
     print(reply)
