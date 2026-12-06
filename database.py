@@ -70,13 +70,13 @@ def login(username, password):
     return row[0] == str(simple_hash(password))
 
 
-if __name__ == '__main__':
-    create_tables()
+# if __name__ == '__main__':
+#     create_tables()
 
-    print(create_account('son', '1234'))
-    print(create_account('son', 'abcd'))
-    print(create_account('mike', '4321'))
+#     print(create_account('son', '1234'))
+#     print(create_account('son', 'abcd'))
+#     print(create_account('mike', '4321'))
 
-    print(login('son', '1234'))
-    print(login('son', 'abcd'))
-    print(login('nobody', '1234'))
+#     print(login('son', '1234'))
+#     print(login('son', 'abcd'))
+#     print(login('nobody', '1234'))
